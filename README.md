@@ -8,7 +8,7 @@
 | Input | Output                                       |
 |-------|----------------------------------------------|
 | 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
-# Date : 
+# Date : 08/12/2026
 # Aim:
 To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
@@ -33,7 +33,40 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void display(float x)
+{
+    static float sum = 0.0;
+
+    sum = sum + x;
+
+    printf("%.2f\n", sum);
+}
+
+int main()
+{
+    float num;
+    int i, n;
+
+    printf("Enter the number of values: ");
+    scanf("%d", &n);
+
+    printf("Enter the float values:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%f", &num);
+        display(num);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="382" height="318" alt="image" src="https://github.com/user-attachments/assets/ea04221a-4da8-40d5-96ba-c24e73324f47" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +112,84 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int subtract(int a, int b)
+{
+    return a - b;
+}
+
+int multiply(int a, int b)
+{
+    return a * b;
+}
+
+int divide(int a, int b)
+{
+    return a / b;
+}
+
+int main()
+{
+    int a, b, choice, result;
+
+    int (*fp)(int, int);
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\n1. Addition");
+    printf("\n2. Subtraction");
+    printf("\n3. Multiplication");
+    printf("\n4. Division");
+
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            fp = add;
+            break;
+
+        case 2:
+            fp = subtract;
+            break;
+
+        case 3:
+            fp = multiply;
+            break;
+
+        case 4:
+            if (b == 0)
+            {
+                printf("Division by zero is not allowed.");
+                return 0;
+            }
+            fp = divide;
+            break;
+
+        default:
+            printf("Invalid choice!");
+            return 0;
+    }
+
+    result = fp(a, b);
+
+    printf("Result = %d", result);
+
+    return 0;
+}
+
 # Output:
+<img width="418" height="197" alt="image" src="https://github.com/user-attachments/assets/8f3b2743-de94-4378-8a84-ac946f1826a7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +233,75 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct employee
+{
+    int empno;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct employee emp[100];
+    int n, i;
+    float max;
+
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100)
+    {
+        printf("Invalid number of employees!");
+        return 0;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of employee %d:\n", i + 1);
+
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].empno);
+
+        printf("Name: ");
+        scanf(" %49[^\n]", emp[i].name);
+
+        printf("Salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+
+    max = emp[0].salary;
+
+    // Find the highest salary
+    for (i = 1; i < n; i++)
+    {
+        if (emp[i].salary > max)
+        {
+            max = emp[i].salary;
+        }
+    }
+
+    printf("\nEmployee(s) with highest salary:\n");
+
+    // Display employees with highest salary
+    for (i = 0; i < n; i++)
+    {
+        if (emp[i].salary == max)
+        {
+            printf("\nEmployee Number: %d", emp[i].empno);
+            printf("\nName: %s", emp[i].name);
+            printf("\nSalary: %.2f\n", emp[i].salary);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="498" height="610" alt="image" src="https://github.com/user-attachments/assets/4a7355d7-3ff4-44b9-80f8-aef4dd353138" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +344,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct Date
+{
+    int day;
+    int month;
+    int year;
+};
+
+// Function to calculate age using structure pointers
+void calculateAge(struct Date *current, struct Date *birth)
+{
+    int days, months, years;
+
+    days = current->day - birth->day;
+    months = current->month - birth->month;
+    years = current->year - birth->year;
+
+    // Adjust days
+    if (days < 0)
+    {
+        months--;
+        days += 30;
+    }
+
+    // Adjust months
+    if (months < 0)
+    {
+        years--;
+        months += 12;
+    }
+
+    printf("\nPresent Age:");
+    printf("\nYears  : %d", years);
+    printf("\nMonths : %d", months);
+    printf("\nDays   : %d", days);
+}
+
+int main()
+{
+    struct Date current, birth;
+
+    printf("Enter current date (DD MM YYYY): ");
+    scanf("%d %d %d", &current.day,
+          &current.month, &current.year);
+
+    printf("Enter date of birth (DD MM YYYY): ");
+    scanf("%d %d %d", &birth.day,
+          &birth.month, &birth.year);
+
+    calculateAge(&current, &birth);
+
+    return 0;
+}
+
 # Output:
+<img width="551" height="247" alt="image" src="https://github.com/user-attachments/assets/29e8c047-d079-4f11-ad6f-e898ca93a352" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +438,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+union Data
+{
+    int num;
+};
+
+int main()
+{
+    union Data d;
+    union Data *ptr;
+
+    ptr = &d;
+
+    printf("Enter an integer: ");
+    scanf("%d", &ptr->num);
+
+    printf("\nInteger value = %d", ptr->num);
+
+    printf("\nCharacter value = %c", (char)ptr->num);
+
+    return 0;
+}
+
 # Output:
+<img width="340" height="187" alt="image" src="https://github.com/user-attachments/assets/a3275c1d-3789-4e86-a570-e254ae40ea20" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
